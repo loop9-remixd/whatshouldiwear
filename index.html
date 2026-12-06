@@ -357,12 +357,12 @@
   <header>
     <div class="title-block">
       <h1 id="page-title">My Weather This Week</h1>
-      <p class="where">Buffalo, New York — Fri Dec 4 to Tue Dec 8</p>
+      <p class="where">Buffalo, New York — Sun Dec 6 to Thu Dec 10</p>
     </div>
     <div class="facts" aria-label="Big facts for the week">
-      <div class="fact"><i aria-hidden="true">✓</i> No rain Tue</div>
-      <div class="fact"><i aria-hidden="true">✓</i> Rain Fri + Mon, maybe Sat + Sun</div>
-      <div class="fact"><i aria-hidden="true">✓</i> Coat every day</div>
+      <div class="fact"><i aria-hidden="true">✓</i> No rain Tue + Wed</div>
+      <div class="fact"><i aria-hidden="true">✓</i> Rain Sun + Mon, maybe Thu</div>
+      <div class="fact"><i aria-hidden="true">✓</i> Coat most days</div>
       <div class="fact"><i aria-hidden="true">✓</i> One day at a time</div>
     </div>
   </header>
@@ -435,7 +435,7 @@
       <h2>The whole week</h2>
       <p class="hint">Tap a day to see it big — weather + what's on. Big number = daytime warmest.</p>
       <div class="week-list" id="weekList" role="group" aria-label="Choose a day"></div>
-      <p class="source">Forecast: National Weather Service (Buffalo) • Checked Fri, Dec 4, 2026 • What's on: family, school &amp; dojang calendars, Dec 4–Dec 8 • Stars: week of Mon Nov 30 – Fri Dec 4 • This page reloads itself every hour.</p>
+      <p class="source">Forecast: National Weather Service (Buffalo) • Checked Sun, Dec 6, 2026 • What's on: family, school &amp; dojang calendars, Dec 6–Dec 10 • Stars: week of Mon Dec 7 – Fri Dec 11 • This page reloads itself every hour.</p>
     </aside>
   </main>
 </div>
@@ -529,7 +529,7 @@ var SPECIALS = {
 var CAT_LABEL = { dojang:"🥋 Dojang", school:"🎒 School", appt:"📅 Appointment" };
 var CAT_ICON = { dojang:"🥋", school:"🎒", appt:"📅" };
 
-/* ===== Skylar's star chart — week of Mon Nov 30 – Fri Dec 4, 2026 =====
+/* ===== Skylar's star chart — week of Mon Dec 7 – Fri Dec 11, 2026 =====
    One slot per weekday, Monday to Friday, because weekends are
    skipped now. Tap a day's star to fill it
    gold when Skylar earns it; tap again to unfill it if it was a
@@ -537,13 +537,13 @@ var CAT_ICON = { dojang:"🥋", school:"🎒", appt:"📅" };
    are saved in localStorage so they stay filled after a reload or
    Dakboard refresh, and loaded back on page load. */
 var STAR_GOAL = 5;
-var STAR_STORAGE_KEY = "skylar-stars-week-2026-11-30";
+var STAR_STORAGE_KEY = "skylar-stars-week-2026-12-07";
 var STAR_WEEK = [
-  { short:"Mon", date:"November 30", earned:true },
-  { short:"Tue", date:"December 1", earned:true },
-  { short:"Wed", date:"December 2", earned:true },
-  { short:"Thu", date:"December 3", earned:true },
-  { short:"Fri", date:"December 4", earned:false }
+  { short:"Mon", date:"December 7", earned:false },
+  { short:"Tue", date:"December 8", earned:false },
+  { short:"Wed", date:"December 9", earned:false },
+  { short:"Thu", date:"December 10", earned:false },
+  { short:"Fri", date:"December 11", earned:false }
 ];
 var STAR_PATH = "M50 6 L62.5 37.5 L95.5 38.5 L69.5 59 L78.5 91.5 L50 73.5 L21.5 91.5 L30.5 59 L4.5 38.5 L37.5 37.5 Z";
 function starSVG(earned){
@@ -611,7 +611,7 @@ function renderStars(){
      jacket if the morning is cold).
    - SNOW that day: add boots to the outfit.
    - Rain that day: add the umbrella note.
-   This window (Dec 4–Dec 8) has no snow days, so no outfit lists
+   This window (Dec 6–Dec 10) has no snow days, so no outfit lists
    boots; add them the first day snow appears in the forecast.
    Thanksgiving (Nov 26) had rain likely and no snow in
    the forecast at all, so no outfit listed boots for it.
@@ -638,18 +638,18 @@ var DAYS = [
   { day:"Tuesday", short:"Tue", date:"December 1", icon:"cloudy", words:"Mostly cloudy", explain:"Mostly cloudy. The sun peeks out a little, but clouds cover most of the sky.", high:42, low:32, feel:"Cold and mostly cloudy.", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, warm coat, hat and mittens.", wearIcon:"coat", events:[{time:"9:15–9:45am", name:"Annual Review", type:"school"},{time:"3–4pm", name:"Senior Photoshoot — Dillon", type:"school"},{time:"4:15–5:15pm", name:"Private Lesson — Leighton", type:"dojang"},{time:"5–6pm", name:"Private Lesson — Gabe R", type:"dojang"},{time:"5–7pm", name:"Basketball Practice — Dillon", type:"school"},{time:"6–7pm", name:"Bring-a-friend day", type:"dojang"},{time:"6–7pm", name:"DELTA", type:"dojang"},{time:"7–8pm", name:"Black Belt TKD", type:"dojang"}], note:"School day — Day B, P.E. + Computers. Annual Review in the morning. Senior Photoshoot for Dillon at 3. Private lessons at 4:15 and 5. Dillon has basketball practice at 5 too. Bring-a-friend day and DELTA at 6, then Black Belt TKD at 7.", tag:"" },
   { day:"Wednesday", short:"Wed", date:"December 2", icon:"sunny", words:"Sunny", explain:"Sunny. The sun is out most of the day.", high:48, low:39, feel:"Cool and sunny.", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, and a coat.", wearIcon:"coat", events:[{time:"3:20–4:20pm", name:"Appointment — J", type:"appt"},{time:"4:30–5:30pm", name:"Appointment — J", type:"appt"},{time:"5–6pm", name:"Bring-a-friend day", type:"dojang"},{time:"6–7pm", name:"Skylar TKD", type:"dojang", cls:"skylar"},{time:"7–8pm", name:"TKD Instructor Class", type:"dojang"},{time:"7–8pm", name:"White Belt/Yellow Stripe Test", type:"dojang"},{time:"7–9pm", name:"Basketball Practice — Dillon", type:"school"},{time:"8–9pm", name:"Black Belt TKD", type:"dojang"}], note:"School day — Day C, Library. Appointment — J at 3:20, then another at 4:30. Bring-a-friend day at 5. Skylar TKD at 6 o'clock, then Instructor Class, a belt test, Black Belt TKD, and Dillon's basketball practice from 7 to 9.", tag:"" },
   { day:"Thursday", short:"Thu", date:"December 3", icon:"partly", words:"Partly sunny, windy", explain:"Partly sunny. The sun and clouds share the sky. Windy — gusts up to 32. Hold on to your hat!", high:56, low:43, feel:"Mild and partly sunny. Windy!", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, and a warm coat.", wearIcon:"coat", events:[{time:"5–6pm", name:"TKD Family Class", type:"dojang"},{time:"5–7pm", name:"Basketball Practice — Dillon", type:"school"},{time:"5:30–6:15pm", name:"Basketball Skills & Drills — Skylar", type:"school", cls:"skylar"},{time:"6–7pm", name:"Bring-a-friend day", type:"dojang"},{time:"6–7pm", name:"DELTA", type:"dojang"},{time:"7–8pm", name:"Skills and Drills", type:"dojang"}], note:"School day — Day D, P.E. TKD Family Class at 5 o'clock. Dillon has basketball practice from 5 to 7. Skylar has basketball skills and drills at 5:30. Bring-a-friend day and DELTA at 6, then Skills and Drills at 7.", tag:"" },
-  { day:"Friday", short:"Fri", date:"December 4", icon:"cloudyRain", words:"Rain showers likely", explain:"Mostly cloudy. Rain showers are likely after 1 in the afternoon.", high:56, low:50, feel:"Mild and cloudy. Rain likely later.", rain:"Rain showers likely after 1pm.", rainIcon:"maybe", wear:"Long shirt, pants, and a warm coat. Umbrella, just in case.", wearIcon:"umbrella", events:[{time:"6–7pm", name:"Skylar TKD", type:"dojang", cls:"skylar"},{time:"6:30–8pm", name:"Basketball Game — Dillon", type:"school"}], note:"School day — Day E, Music. Skylar TKD at 6 o'clock. Dillon's first basketball game of the season — home against West Seneca East at 6:30! Rain likely after 1.", tag:"" },
-  { day:"Saturday", short:"Sat", date:"December 5", icon:"cloudyRain", words:"Slight chance rain showers", explain:"Mostly cloudy. A slight chance of rain showers before 1 in the afternoon.", high:54, low:38, feel:"Mild and cloudy. A slight chance of rain in the morning.", rain:"A slight chance of rain showers before 1pm.", rainIcon:"maybe", wear:"Long shirt, pants, and a warm coat. Umbrella, just in case.", wearIcon:"umbrella", events:[{time:"8:55–10:55am", name:"Tiger Instruction", type:"dojang"},{time:"10am–12pm", name:"Basketball Practice — Dillon", type:"school"},{time:"11am–12pm", name:"Bring-a-friend day", type:"dojang"},{time:"11:45am–12:45pm", name:"Child Sparring", type:"dojang"},{time:"3:30–4:30pm", name:"Appointment — SC", type:"appt"},{time:"4:30–5:30pm", name:"Appointment — SC", type:"appt"},{time:"5:30–8:30pm", name:"Last Parent Night Out", type:"dojang"}], note:"Saturday — no school today. Tiger Instruction in the morning, then Child Sparring. Dillon has basketball practice at 10 too. Two appointments in the afternoon. Parent Night Out tonight at 5:30! A slight chance of rain before 1.", tag:"" },
-  { day:"Sunday", short:"Sun", date:"December 6", icon:"cloudyRain", words:"Mostly cloudy, maybe rain", explain:"Mostly cloudy. A chance of rain showers after 1 in the afternoon.", high:57, low:45, feel:"Mild and mostly cloudy. Maybe rain later.", rain:"Maybe rain showers after 1pm.", rainIcon:"maybe", wear:"Long shirt, pants, and a coat. Umbrella, just in case.", wearIcon:"umbrella", events:[], note:"Sunday — no school today. A chance of rain showers after 1 in the afternoon.", tag:"" },
-  { day:"Monday", short:"Mon", date:"December 7", icon:"cloudyRain", words:"Rain showers", explain:"Rain showers before 1 in the afternoon, then mostly cloudy.", high:51, low:32, feel:"Cold, with rain showers.", rain:"Rain showers before 1pm.", rainIcon:"maybe", wear:"Long shirt, pants, warm coat, hat and mittens. Umbrella too.", wearIcon:"umbrella", events:[{time:"8:30–9:30am", name:"Appointment — SCM", type:"appt"},{time:"5–6pm", name:"Skylar TKD", type:"dojang", cls:"skylar"},{time:"6:30–8pm", name:"Basketball Game — Dillon", type:"school"},{time:"7–8pm", name:"Black Belt TKD", type:"dojang"}], note:"School day — Day F, P.E. Appointment — SCM at 8:30 in the morning. Skylar TKD at 5 o'clock. Dillon has a basketball game at 6:30 — home against Barker! Black Belt TKD at 7. Rain showers before 1 today.", tag:"" },
-  { day:"Tuesday", short:"Tue", date:"December 8", icon:"sunny", words:"Mostly sunny", explain:"Mostly sunny. The sun is out most of the day.", high:42, low:33, feel:"Cold and mostly sunny.", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, warm coat, hat and mittens.", wearIcon:"coat", events:[{time:"All day", name:"Half Day", type:"school"},{time:"6–7pm", name:"DELTA", type:"dojang"},{time:"6–8pm", name:"Basketball Practice — Dillon", type:"school"},{time:"7–8pm", name:"Black Belt TKD", type:"dojang"}], note:"School day — Day A, Art. Half day of school today. DELTA at 6, Dillon has basketball practice from 6 to 8, then Black Belt TKD at 7.", tag:"" }
+  { day:"Sunday", short:"Sun", date:"December 6", icon:"cloudyRain", words:"Mostly cloudy, rain likely later", explain:"Mostly cloudy. Rain showers are likely after 1 in the afternoon. Windy — hold on to your hat!", high:57, low:43, feel:"Mild and mostly cloudy. Rain likely later. Windy!", rain:"Rain showers likely after 1pm.", rainIcon:"maybe", wear:"T-shirt or long shirt, pants, and a jacket. Umbrella, just in case.", wearIcon:"jacket", events:[], note:"Sunday — no school today. Rain showers are likely after 1 in the afternoon. Windy — hold on to your hat!", tag:"" },
+  { day:"Monday", short:"Mon", date:"December 7", icon:"cloudyRain", words:"Rain showers", explain:"A chance of rain showers before 1 in the afternoon, then a slight chance of rain and snow showers. Windy — hold on to your hat!", high:45, low:30, feel:"Cold, with rain showers. Windy!", rain:"Rain showers before 1pm.", rainIcon:"maybe", wear:"Long shirt, pants, warm coat, hat and mittens. Umbrella too.", wearIcon:"umbrella", events:[{time:"8:30–9:30am", name:"Appointment — SCM", type:"appt"},{time:"5–6pm", name:"Skylar TKD", type:"dojang", cls:"skylar"},{time:"6:30–8pm", name:"Basketball Game — Dillon", type:"school"},{time:"7–8pm", name:"Black Belt TKD", type:"dojang"}], note:"School day — Day F, P.E. Appointment — SCM at 8:30 in the morning. Skylar TKD at 5 o'clock. Dillon has a basketball game at 6:30 — home against Barker! Black Belt TKD at 7. Rain showers before 1 today, then maybe a little rain and snow. Windy — hold on to your hat!", tag:"" },
+  { day:"Tuesday", short:"Tue", date:"December 8", icon:"sunny", words:"Mostly sunny", explain:"Mostly sunny. The sun is out most of the day.", high:44, low:34, feel:"Cold and mostly sunny.", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, warm coat, hat and mittens.", wearIcon:"coat", events:[{time:"All day", name:"Half Day", type:"school"},{time:"6–7pm", name:"DELTA", type:"dojang"},{time:"6–8pm", name:"Basketball Practice — Dillon", type:"school"},{time:"7–8pm", name:"Black Belt TKD", type:"dojang"}], note:"School day — Day A, Art. Half day of school today. DELTA at 6, Dillon has basketball practice from 6 to 8, then Black Belt TKD at 7.", tag:"" },
+  { day:"Wednesday", short:"Wed", date:"December 9", icon:"sunny", words:"Mostly sunny", explain:"Mostly sunny. The sun is out most of the day.", high:44, low:34, feel:"Cool and mostly sunny.", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, and a warm coat.", wearIcon:"coat", events:[{time:"Due today", name:"Black Belt Evaluation application due", type:"dojang", cls:"due"},{time:"4:30–5:30pm", name:"Appointment — J", type:"appt"},{time:"6–7pm", name:"Skylar TKD", type:"dojang", cls:"skylar"},{time:"6:30–8pm", name:"Basketball Game — Dillon", type:"school"},{time:"7–8pm", name:"TKD Instructor Class", type:"dojang"},{time:"8–9pm", name:"Black Belt TKD", type:"dojang"}], note:"School day — Day B, P.E. + Computers. Black Belt Evaluation application due today. Appointment — J at 4:30. Skylar TKD at 6 o'clock, then Instructor Class and Black Belt TKD. Dillon has a basketball game at 6:30 — home against Royalton Hartland!", tag:"" },
+  { day:"Thursday", short:"Thu", date:"December 10", icon:"partly", words:"Partly sunny", explain:"Partly sunny. A slight chance of rain showers after 7 in the morning.", high:45, low:34, feel:"Cool and partly sunny.", rain:"Maybe a little rain in the morning.", rainIcon:"maybe", wear:"Long shirt, pants, warm coat, hat and mittens. Umbrella, just in case.", wearIcon:"umbrella", events:[{time:"4:30–6pm", name:"Basketball Practice — Dillon", type:"school"},{time:"5–6pm", name:"TKD Family Class", type:"dojang"},{time:"5:30–6:15pm", name:"Basketball Skills & Drills — Skylar", type:"school", cls:"skylar"},{time:"6–7pm", name:"DELTA", type:"dojang"},{time:"7–8pm", name:"Skills and Drills", type:"dojang"}], note:"School day — Day C, Library. Dillon has basketball practice at 4:30. TKD Family Class at 5, Skylar has basketball skills and drills at 5:30, then DELTA at 6 and Skills and Drills at 7. Maybe a little rain in the morning.", tag:"" }
 ];
 
 /* One day at a time — the page always shows exactly 5 days: today
    plus the next 4 days, in order. Days already past are left out of
    the list entirely. Worked out from the viewer's own date every
    time the page loads, so yesterday drops off by itself each morning
-   with no rebuild. The DAYS data ends Tue Dec 8, the last day
+   with no rebuild. The DAYS data ends Thu Dec 10, the last day
    of this page's window. */
 var MONTHS = { January:0, February:1, March:2, April:3, May:4, June:5, July:6, August:7, September:8, October:9, November:10, December:11 };
 function todayIndex(){
@@ -685,7 +685,7 @@ var current = TODAY;
    letter does not advance • Nov 27 No School — planned
    closure, no school, and the letter does not advance •
    Nov 28 Saturday — no school, and the letter does not advance •
-   Nov 29 Sunday — no school • Nov 30 Day A (Art) • Dec 1 Day B (P.E. + Computers) • Dec 2 Day C (Library) • Dec 3 Day D (P.E.) • Dec 4 Day E (Music) • Dec 5 Saturday — no school, and the letter does not advance • Dec 6 Sunday — no school, and the letter does not advance • Dec 7 Day F (P.E.) • Dec 8 Day A (Art). This window (Dec 4–Dec 8) has no snow days. The next school day after this page is Wed Dec 9, Day B (P.E. + Computers). */
+   Nov 29 Sunday — no school • Nov 30 Day A (Art) • Dec 1 Day B (P.E. + Computers) • Dec 2 Day C (Library) • Dec 3 Day D (P.E.) • Dec 4 Day E (Music) • Dec 5 Saturday — no school, and the letter does not advance • Dec 6 Sunday — no school, and the letter does not advance • Dec 7 Day F (P.E.) • Dec 8 Day A (Art) • Dec 9 Day B (P.E. + Computers) • Dec 10 Day C (Library). This window (Dec 6–Dec 10) has no snow days. The next school day after this page is Fri Dec 11, Day D (P.E.). */
 var LETTER_ORDER = ["A","B","C","D","E","F"];
 var PLANNED_HOLIDAYS = { "November 25": true, "November 26": true, "November 27": true }; /* Nov 25 Conference Day (no school), Nov 26 Thanksgiving, Nov 27 No School (planned closure) */
 var SNOW_DAYS = { }; /* none yet — add "Month D": true when one happens */
