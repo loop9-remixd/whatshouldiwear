@@ -357,12 +357,12 @@
   <header>
     <div class="title-block">
       <h1 id="page-title">My Weather This Week</h1>
-      <p class="where">Buffalo, New York — Fri Dec 11 to Tue Dec 15</p>
+      <p class="where">Buffalo, New York — Sat Dec 12 to Wed Dec 16</p>
     </div>
     <div class="facts" aria-label="Big facts for the week">
-      <div class="fact"><i aria-hidden="true">✓</i> No rain Sat</div>
-      <div class="fact"><i aria-hidden="true">✓</i> Rain maybe Fri, Sun + Tue</div>
-      <div class="fact"><i aria-hidden="true">✓</i> Rain Mon, warm coat every day</div>
+      <div class="fact"><i aria-hidden="true">✓</i> No rain Sat + Wed</div>
+      <div class="fact"><i aria-hidden="true">✓</i> Rain Sun + Mon, maybe Tue</div>
+      <div class="fact"><i aria-hidden="true">✓</i> Snow maybe Wed — boots!</div>
       <div class="fact"><i aria-hidden="true">✓</i> One day at a time</div>
     </div>
   </header>
@@ -435,7 +435,7 @@
       <h2>The whole week</h2>
       <p class="hint">Tap a day to see it big — weather + what's on. Big number = daytime warmest.</p>
       <div class="week-list" id="weekList" role="group" aria-label="Choose a day"></div>
-      <p class="source">Forecast: National Weather Service (Buffalo) • Checked Fri, Dec 11, 2026 • What's on: family, school &amp; dojang calendars, Dec 11–Dec 15 • Stars: week of Mon Dec 7 – Fri Dec 11 • This page reloads itself every hour.</p>
+      <p class="source">Forecast: National Weather Service (Buffalo) • Checked Sat, Dec 12, 2026 • What's on: family, school &amp; dojang calendars, Dec 12–Dec 16 • Stars: week of Mon Dec 7 – Fri Dec 11 • This page reloads itself every hour.</p>
     </aside>
   </main>
 </div>
@@ -445,12 +445,14 @@ var ICONS = {
   sunny: '<svg viewBox="0 0 100 100" role="img" aria-label="Sun"><circle cx="50" cy="50" r="21" fill="#f5a800"/><g stroke="#f5a800" stroke-width="6" stroke-linecap="round"><line x1="50" y1="6" x2="50" y2="19"/><line x1="50" y1="81" x2="50" y2="94"/><line x1="6" y1="50" x2="19" y2="50"/><line x1="81" y1="50" x2="94" y2="50"/><line x1="19" y1="19" x2="28" y2="28"/><line x1="72" y1="72" x2="81" y2="81"/><line x1="81" y1="19" x2="72" y2="28"/><line x1="28" y1="72" x2="19" y2="81"/></g></svg>',
   partly: '<svg viewBox="0 0 100 100" role="img" aria-label="Sun and cloud together"><circle cx="35" cy="33" r="15" fill="#f5a800"/><g stroke="#f5a800" stroke-width="5" stroke-linecap="round"><line x1="35" y1="5" x2="35" y2="13"/><line x1="8" y1="33" x2="16" y2="33"/><line x1="16" y1="14" x2="22" y2="20"/><line x1="54" y1="14" x2="48" y2="20"/></g><ellipse cx="59" cy="67" rx="30" ry="17" fill="#8fc3e8"/><ellipse cx="42" cy="74" rx="27" ry="13" fill="#cfeaff"/><ellipse cx="66" cy="76" rx="24" ry="11" fill="#eaf6ff"/></svg>',
   cloudy: '<svg viewBox="0 0 100 100" role="img" aria-label="Clouds"><ellipse cx="37" cy="56" rx="26" ry="17" fill="#8fc3e8"/><ellipse cx="63" cy="47" rx="28" ry="21" fill="#b9d9ef"/><ellipse cx="50" cy="66" rx="37" ry="14" fill="#d9efff"/></svg>',
+  snow: '<svg viewBox="0 0 100 100" role="img" aria-label="Cloud with snow"><ellipse cx="37" cy="44" rx="25" ry="16" fill="#8fc3e8"/><ellipse cx="62" cy="37" rx="27" ry="19" fill="#b9d9ef"/><ellipse cx="50" cy="53" rx="35" ry="13" fill="#d9efff"/><g stroke="#1b7ec2" stroke-width="4" stroke-linecap="round"><path d="M30 70 v14 M23 77 h14 M25 72 l10 10 M35 72 l-10 10"/><path d="M56 70 v14 M49 77 h14 M51 72 l10 10 M61 72 l-10 10"/><path d="M80 70 v14 M73 77 h14 M75 72 l10 10 M85 72 l-10 10"/></g></svg>',
   cloudyRain: '<svg viewBox="0 0 100 100" role="img" aria-label="Clouds with a little rain"><ellipse cx="37" cy="46" rx="25" ry="16" fill="#8fc3e8"/><ellipse cx="62" cy="39" rx="27" ry="19" fill="#b9d9ef"/><ellipse cx="50" cy="55" rx="35" ry="13" fill="#d9efff"/><path d="M36 74 l-4 10 M52 74 l-4 10 M68 74 l-4 10" stroke="#1b7ec2" stroke-width="5" stroke-linecap="round"/></svg>'
 };
 var SMALL = {
   sunny: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="21" fill="#f5a800"/><g stroke="#f5a800" stroke-width="6" stroke-linecap="round"><line x1="50" y1="6" x2="50" y2="19"/><line x1="50" y1="81" x2="50" y2="94"/><line x1="6" y1="50" x2="19" y2="50"/><line x1="81" y1="50" x2="94" y2="50"/><line x1="19" y1="19" x2="28" y2="28"/><line x1="72" y1="72" x2="81" y2="81"/><line x1="81" y1="19" x2="72" y2="28"/><line x1="28" y1="72" x2="19" y2="81"/></g></svg>',
   partly: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="33" r="15" fill="#f5a800"/><g stroke="#f5a800" stroke-width="5" stroke-linecap="round"><line x1="35" y1="5" x2="35" y2="13"/><line x1="8" y1="33" x2="16" y2="33"/><line x1="16" y1="14" x2="22" y2="20"/><line x1="54" y1="14" x2="48" y2="20"/></g><ellipse cx="59" cy="67" rx="30" ry="17" fill="#8fc3e8"/><ellipse cx="42" cy="74" rx="27" ry="13" fill="#cfeaff"/></svg>',
   cloudy: '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="37" cy="56" rx="26" ry="17" fill="#8fc3e8"/><ellipse cx="63" cy="47" rx="28" ry="21" fill="#b9d9ef"/><ellipse cx="50" cy="66" rx="37" ry="14" fill="#d9efff"/></svg>',
+  snow: '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="37" cy="44" rx="25" ry="16" fill="#8fc3e8"/><ellipse cx="62" cy="37" rx="27" ry="19" fill="#b9d9ef"/><ellipse cx="50" cy="53" rx="35" ry="13" fill="#d9efff"/><g stroke="#1b7ec2" stroke-width="4" stroke-linecap="round"><path d="M30 70 v14 M23 77 h14 M25 72 l10 10 M35 72 l-10 10"/><path d="M56 70 v14 M49 77 h14 M51 72 l10 10 M61 72 l-10 10"/><path d="M80 70 v14 M73 77 h14 M75 72 l10 10 M85 72 l-10 10"/></g></svg>',
   cloudyRain: '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="37" cy="46" rx="25" ry="16" fill="#8fc3e8"/><ellipse cx="62" cy="39" rx="27" ry="19" fill="#b9d9ef"/><ellipse cx="50" cy="55" rx="35" ry="13" fill="#d9efff"/><path d="M36 74 l-4 10 M52 74 l-4 10 M68 74 l-4 10" stroke="#1b7ec2" stroke-width="5" stroke-linecap="round"/></svg>'
 };
 var COAT = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M35 22 L18 34 L26 46 L30 42 L30 84 L70 84 L70 42 L74 46 L82 34 L65 22 C65 30 58 34 50 34 C42 34 35 30 35 22Z" fill="#c24e00"/><rect x="47" y="38" width="6" height="42" fill="#8a3600"/></svg>';
@@ -490,7 +492,7 @@ function outfitItemsFor(d){
   if(w.indexOf("hat") >= 0) items.push("hat");
   if(w.indexOf("mitten") >= 0) items.push("mittens");
   /* Footwear — exactly one pair per day */
-  var snowy = w.indexOf("boot") >= 0 || d.icon === "snow"; /* a snow day only — mixed rain and snow (Tue Dec 15) is not one, so no boots for it */
+  var snowy = w.indexOf("boot") >= 0 || d.icon === "snow"; /* Wed Dec 16 may have snow showers, so boots that day */
   if(snowy){ items.push("boots"); }
   else {
     var dow = dayDateObj(d.date).getDay();
@@ -611,10 +613,8 @@ function renderStars(){
      jacket if the morning is cold).
    - SNOW that day: add boots to the outfit.
    - Rain that day: add the umbrella note.
-   This window (Dec 11–Dec 15) has no snow day in the forecast:
-   Tue Dec 15 has a chance of mixed rain and snow showers, which
-   is not a snow day, so no outfit lists boots; add them the
-   first day snow appears in the forecast.
+   This window (Dec 12–Dec 16): Wed Dec 16 has a chance of
+   snow showers, so that outfit lists boots.
    Thanksgiving (Nov 26) had rain likely and no snow in
    the forecast at all, so no outfit listed boots for it.
    The outfit also shows as labeled pictures under the words
@@ -642,16 +642,17 @@ var DAYS = [
   { day:"Thursday", short:"Thu", date:"December 3", icon:"partly", words:"Partly sunny, windy", explain:"Partly sunny. The sun and clouds share the sky. Windy — gusts up to 32. Hold on to your hat!", high:56, low:43, feel:"Mild and partly sunny. Windy!", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, and a warm coat.", wearIcon:"coat", events:[{time:"5–6pm", name:"TKD Family Class", type:"dojang"},{time:"5–7pm", name:"Basketball Practice — Dillon", type:"school"},{time:"5:30–6:15pm", name:"Basketball Skills & Drills — Skylar", type:"school", cls:"skylar"},{time:"6–7pm", name:"Bring-a-friend day", type:"dojang"},{time:"6–7pm", name:"DELTA", type:"dojang"},{time:"7–8pm", name:"Skills and Drills", type:"dojang"}], note:"School day — Day D, P.E. TKD Family Class at 5 o'clock. Dillon has basketball practice from 5 to 7. Skylar has basketball skills and drills at 5:30. Bring-a-friend day and DELTA at 6, then Skills and Drills at 7.", tag:"" },
   { day:"Friday", short:"Fri", date:"December 11", icon:"cloudyRain", words:"Chance rain showers", explain:"A chance of rain showers after 9 in the morning. Cloudy all day.", high:42, low:30, feel:"Cold, with a chance of rain showers.", rain:"Maybe rain showers after 9am.", rainIcon:"maybe", wear:"Long shirt, pants, warm coat, hat and mittens. Umbrella, just in case.", wearIcon:"umbrella", events:[{time:"11:30am–12:30pm", name:"Appointment — SC", type:"appt"},{time:"1:15–2:15pm", name:"Appointment — J", type:"appt"},{time:"5:30–7pm", name:"Basketball Game — Dillon", type:"school"},{time:"6–7pm", name:"Skylar TKD", type:"dojang", cls:"skylar"},{time:"7–8:30pm", name:"Basketball Game — Dillon", type:"school"}], note:"School day — Day D, P.E. Appointment — SC at 11:30 in the morning, then Appointment — J at 1:15. Two basketball games for Dillon at Wilson — 5:30 and 7! Skylar TKD at 6 o'clock. Skylar Weekend starts tonight at 6! Maybe rain showers.", tag:"" },
   { day:"Saturday", short:"Sat", date:"December 12", icon:"sunny", words:"Mostly sunny", explain:"Mostly sunny. The sun is out most of the day.", high:46, low:41, feel:"Cool and mostly sunny.", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, and a warm coat.", wearIcon:"coat", events:[{time:"8:55–10:55am", name:"Tiger Instruction — Dillon & Steph", type:"dojang"},{time:"11:45am–12:45pm", name:"Child Sparring", type:"dojang"},{time:"1–2:30pm", name:"Basketball Game — Dillon", type:"school"},{time:"2–3pm", name:"Curriculum Test Prep Boot Camp", type:"dojang"},{time:"2:30–4pm", name:"Basketball Game — Dillon", type:"school"}], note:"Saturday — no school today. Tiger Instruction in the morning, then Child Sparring. Two more basketball games for Dillon at Wilson — 1 and 2:30! Curriculum Test Prep Boot Camp at 2. Skylar Weekend continues today!", tag:"" },
-  { day:"Sunday", short:"Sun", date:"December 13", icon:"cloudyRain", words:"Mostly cloudy, chance rain", explain:"Mostly cloudy. A chance of rain showers after 1 in the afternoon.", high:53, low:43, feel:"Mild and mostly cloudy.", rain:"Maybe a little rain after 1pm.", rainIcon:"maybe", wear:"Long shirt, pants, and a warm coat. Umbrella, just in case.", wearIcon:"umbrella", events:[{time:"9:45–10:45am", name:"Demo Team Practice", type:"dojang"},{time:"12:30–2pm", name:"Black Belt Test Practice #2 — Dillon helping", type:"dojang"}], note:"Sunday — no school today. Demo Team Practice in the morning. Black Belt Test Practice at 12:30 — Dillon is helping. Skylar Weekend ends at 6 tonight! Maybe a little rain after 1 in the afternoon.", tag:"WARMEST" },
-  { day:"Monday", short:"Mon", date:"December 14", icon:"cloudyRain", words:"Rain showers", explain:"Rain showers. Cloudy all day.", high:53, low:38, feel:"Mild, with rain showers.", rain:"Rain showers.", rainIcon:"maybe", wear:"Long shirt, pants, and a warm coat. Umbrella too.", wearIcon:"umbrella", events:[{time:"5–6pm", name:"Skylar TKD", type:"dojang", cls:"skylar"},{time:"7–8pm", name:"Black Belt TKD", type:"dojang"}], note:"School day — Day E, Music. Skylar TKD at 5 o'clock, then Black Belt TKD at 7 o'clock. Rain showers today — don't forget your umbrella!", tag:"WARMEST" },
-  { day:"Tuesday", short:"Tue", date:"December 15", icon:"cloudyRain", words:"Chance rain + snow", explain:"Rain showers early, then a chance of rain and snow showers. Mostly cloudy.", high:44, low:31, feel:"Cold, with a chance of rain and snow showers.", rain:"Maybe rain and snow showers.", rainIcon:"maybe", wear:"Long shirt, pants, warm coat, hat and mittens. Umbrella, just in case.", wearIcon:"umbrella", events:[{time:"3:30–4:30pm", name:"Appointment — D", type:"appt"},{time:"6–7pm", name:"DELTA", type:"dojang"},{time:"7–8pm", name:"Black Belt TKD", type:"dojang"},{time:"7–8:30pm", name:"Basketball Game — Dillon", type:"school"}], note:"School day — Day F, P.E. Appointment — D at 3:30. DELTA at 6, Black Belt TKD at 7, and Dillon has a basketball game at Amherst at 7. Maybe rain and snow showers — bundle up!", tag:"" }
+  { day:"Sunday", short:"Sun", date:"December 13", icon:"cloudyRain", words:"Rain after 1pm, windy", explain:"A chance of showers in the morning, then rain after 1 in the afternoon. Windy — hold on to your hat!", high:51, low:42, feel:"Mild and windy, with rain later.", rain:"Rain after 1pm. Maybe showers in the morning.", rainIcon:"maybe", wear:"Long shirt, pants, and a warm coat. Umbrella too.", wearIcon:"umbrella", events:[{time:"9:45–10:45am", name:"Demo Team Practice", type:"dojang"},{time:"12:30–2pm", name:"Black Belt Test Practice #2 — Dillon helping", type:"dojang"}], note:"Sunday — no school today. Demo Team Practice in the morning. Black Belt Test Practice at 12:30 — Dillon is helping. Skylar Weekend ends at 6 tonight! Rain after 1 in the afternoon, and windy.", tag:"" },
+  { day:"Monday", short:"Mon", date:"December 14", icon:"cloudyRain", words:"Rain", explain:"Rain today. Take your umbrella!", high:56, low:39, feel:"The warmest day, with rain.", rain:"Rain today.", rainIcon:"maybe", wear:"Long shirt, pants, and a warm coat. Umbrella too.", wearIcon:"umbrella", events:[{time:"All day", name:"Dress-down: Winter wonderland — white, blue, silver", type:"school"},{time:"5–6pm", name:"Skylar TKD", type:"dojang", cls:"skylar"},{time:"7–8pm", name:"Black Belt TKD", type:"dojang"}], note:"School day — Day E, Music. Dress-down day: winter wonderland — white, blue and silver! Skylar TKD at 5 o'clock, then Black Belt TKD at 7 o'clock. Rain today — don't forget your umbrella!", tag:"WARMEST" },
+  { day:"Tuesday", short:"Tue", date:"December 15", icon:"cloudy", words:"Mostly cloudy, windy", explain:"Mostly cloudy and windy. A chance of showers before 1 in the afternoon. Hold on to your hat!", high:44, low:30, feel:"Cold and windy.", rain:"Maybe showers before 1pm.", rainIcon:"maybe", wear:"Long shirt, pants, warm coat, hat and mittens. Umbrella, just in case.", wearIcon:"umbrella", events:[{time:"All day", name:"Dress-down: Holiday sweater day", type:"school"},{time:"3:30–4:30pm", name:"Appointment — D", type:"appt"},{time:"6–7pm", name:"DELTA", type:"dojang"},{time:"7–8pm", name:"Black Belt TKD", type:"dojang"},{time:"7–8:30pm", name:"Basketball Game — Dillon", type:"school"}], note:"School day — Day F, P.E. Dress-down day: holiday sweater day! Appointment — D at 3:30. DELTA at 6, Black Belt TKD at 7, and Dillon has a basketball game at Amherst at 7. Maybe showers before 1 — bundle up!", tag:"" },
+  { day:"Wednesday", short:"Wed", date:"December 16", icon:"snow", words:"Partly sunny, maybe snow", explain:"Partly sunny, with a chance of snow showers.", high:37, low:29, feel:"Cold, with maybe snow showers.", rain:"No rain. Maybe snow showers.", rainIcon:"no", wear:"Long shirt, pants, warm coat, hat, mittens and boots.", wearIcon:"coat", events:[{time:"All day", name:"Dress-down: Festive hat + holiday socks", type:"school"},{time:"6–7pm", name:"Skylar TKD", type:"dojang", cls:"skylar"},{time:"6:30–8pm", name:"Basketball Game — Dillon", type:"school"},{time:"7–8pm", name:"TKD Instructor Class", type:"dojang"},{time:"8–9pm", name:"Black Belt TKD", type:"dojang"},{time:"8–9pm", name:"Black Belt Evaluations", type:"dojang"}], note:"School day — Day A, Art. Dress-down day: festive hat and holiday socks! Skylar TKD at 6 o'clock. Dillon has a home basketball game at 6:30. Instructor Class at 7, then Black Belt TKD and Black Belt Evaluations at 8. Maybe snow showers — wear your boots!", tag:"" }
 ];
 
 /* One day at a time — the page always shows exactly 5 days: today
    plus the next 4 days, in order. Days already past are left out of
    the list entirely. Worked out from the viewer's own date every
    time the page loads, so yesterday drops off by itself each morning
-   with no rebuild. The DAYS data ends Tue Dec 15, the last day
+   with no rebuild. The DAYS data ends Wed Dec 16, the last day
    of this page's window. */
 var MONTHS = { January:0, February:1, March:2, April:3, May:4, June:5, July:6, August:7, September:8, October:9, November:10, December:11 };
 function todayIndex(){
@@ -687,7 +688,7 @@ var current = TODAY;
    letter does not advance • Nov 27 No School — planned
    closure, no school, and the letter does not advance •
    Nov 28 Saturday — no school, and the letter does not advance •
-   Nov 29 Sunday — no school • Nov 30 Day A (Art) • Dec 1 Day B (P.E. + Computers) • Dec 2 Day C (Library) • Dec 3 Day D (P.E.) • Dec 4 Day E (Music) • Dec 5 Saturday — no school, and the letter does not advance • Dec 6 Sunday — no school, and the letter does not advance • Dec 7 Day F (P.E.) • Dec 8 Day A (Art) • Dec 9 Day B (P.E. + Computers) • Dec 10 Day C (Library) • Dec 11 Day D (P.E.) • Dec 12 Saturday — no school, and the letter does not advance • Dec 13 Sunday — no school, and the letter does not advance • Dec 14 Day E (Music) • Dec 15 Day F (P.E.). This window (Dec 11–Dec 15) has no snow days. The next school day after this page is Wed Dec 16, Day A (Art). */
+   Nov 29 Sunday — no school • Nov 30 Day A (Art) • Dec 1 Day B (P.E. + Computers) • Dec 2 Day C (Library) • Dec 3 Day D (P.E.) • Dec 4 Day E (Music) • Dec 5 Saturday — no school, and the letter does not advance • Dec 6 Sunday — no school, and the letter does not advance • Dec 7 Day F (P.E.) • Dec 8 Day A (Art) • Dec 9 Day B (P.E. + Computers) • Dec 10 Day C (Library) • Dec 11 Day D (P.E.) • Dec 12 Saturday — no school, and the letter does not advance • Dec 13 Sunday — no school, and the letter does not advance • Dec 14 Day E (Music) • Dec 15 Day F (P.E.) • Dec 16 Day A (Art). This window (Dec 12–Dec 16) has no snow days. The next school day after this page is Thu Dec 17, Day B (P.E. + Computers). */
 var LETTER_ORDER = ["A","B","C","D","E","F"];
 var PLANNED_HOLIDAYS = { "November 25": true, "November 26": true, "November 27": true }; /* Nov 25 Conference Day (no school), Nov 26 Thanksgiving, Nov 27 No School (planned closure) */
 var SNOW_DAYS = { }; /* none yet — add "Month D": true when one happens */
