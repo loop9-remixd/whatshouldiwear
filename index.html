@@ -357,12 +357,12 @@
   <header>
     <div class="title-block">
       <h1 id="page-title">My Weather This Week</h1>
-      <p class="where">Buffalo, New York — Thu Dec 24 to Mon Dec 28</p>
+      <p class="where">Buffalo, New York — Fri Dec 25 to Tue Dec 29</p>
     </div>
     <div class="facts" aria-label="Big facts for the week">
-      <div class="fact"><i aria-hidden="true">✓</i> Rain Thu, heavy snow Fri — umbrella + boots!</div>
-      <div class="fact"><i aria-hidden="true">✓</i> Thu is warmest — 55°!</div>
-      <div class="fact"><i aria-hidden="true">✓</i> Sat + Mon partly sunny, Sun maybe showers</div>
+      <div class="fact"><i aria-hidden="true">✓</i> Heavy snow Fri — boots!</div>
+      <div class="fact"><i aria-hidden="true">✓</i> Sat + Sun are warmest — 41°!</div>
+      <div class="fact"><i aria-hidden="true">✓</i> Sat, Mon + Tue partly sunny, Sun maybe rain or snow</div>
       <div class="fact"><i aria-hidden="true">✓</i> One day at a time</div>
     </div>
   </header>
@@ -435,7 +435,7 @@
       <h2>The whole week</h2>
       <p class="hint">Tap a day to see it big — weather + what's on. Big number = daytime warmest.</p>
       <div class="week-list" id="weekList" role="group" aria-label="Choose a day"></div>
-      <p class="source">Forecast: National Weather Service (Buffalo) • Checked Thu, Dec 24, 2026 • What's on: family, school &amp; dojang calendars, Dec 24–Dec 28 • Stars: week of Mon Dec 21 – Fri Dec 25 • This page reloads itself every hour.</p>
+      <p class="source">Forecast: National Weather Service (Buffalo) • Checked Fri, Dec 25, 2026 • What's on: family, school &amp; dojang calendars, Dec 25–Dec 29 • Stars: week of Mon Dec 21 – Fri Dec 25 • This page reloads itself every hour.</p>
     </aside>
   </main>
 </div>
@@ -544,7 +544,7 @@ var STAR_WEEK = [
   { short:"Mon", date:"December 21", earned:true },
   { short:"Tue", date:"December 22", earned:true },
   { short:"Wed", date:"December 23", earned:true },
-  { short:"Thu", date:"December 24", earned:false },
+  { short:"Thu", date:"December 24", earned:true },
   { short:"Fri", date:"December 25", earned:false }
 ];
 var STAR_PATH = "M50 6 L62.5 37.5 L95.5 38.5 L69.5 59 L78.5 91.5 L50 73.5 L21.5 91.5 L30.5 59 L4.5 38.5 L37.5 37.5 Z";
@@ -613,8 +613,8 @@ function renderStars(){
      jacket if the morning is cold).
    - SNOW that day: add boots to the outfit.
    - Rain that day: add the umbrella note.
-   This window (Dec 24–Dec 28) has heavy snow on Fri and snow
-   on the ground after, so the Fri–Mon outfits list boots.
+   This window (Dec 25–Dec 29) has heavy snow on Fri and snow
+   on the ground after, so the Fri–Tue outfits list boots.
    Thanksgiving (Nov 26) had rain likely and no snow in
    the forecast at all, so no outfit listed boots for it.
    The outfit also shows as labeled pictures under the words
@@ -654,17 +654,18 @@ var DAYS = [
   { day:"Tuesday", short:"Tue", date:"December 22", icon:"partly", words:"Partly sunny", explain:"Partly sunny. The sun and clouds share the sky. No rain today.", high:48, low:44, feel:"Cool and partly sunny, not cold.", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, and a warm coat.", wearIcon:"coat", events:[{time:"6–7pm", name:"Holiday Hours — Color Belts & Go-Ma (12 & under)", type:"dojang"},{time:"6:30–8pm", name:"Basketball Game — Dillon, away @ Depew", type:"school"},{time:"7–8pm", name:"Holiday Hours — Color Belts & Go-Ma (13 & up)", type:"dojang"}], note:"School day — Day E, Music. Dojang classes at 6 and 7. Dillon has a basketball game at Depew at 6:30. No rain today!", tag:"" },
   { day:"Wednesday", short:"Wed", date:"December 23", icon:"cloudyRain", words:"Showers after 3pm, windy", explain:"Showers, mainly after 3 in the afternoon. Windy — hold on to your hat!", high:60, low:60, feel:"Warm, with showers later. Windy!", rain:"Showers after 3pm.", rainIcon:"maybe", wear:"T-shirt or long shirt, pants, and a jacket. Umbrella too.", wearIcon:"umbrella", events:[{time:"All day", name:"Skylar class holiday party", type:"school", cls:"skylar"},{time:"6–7pm", name:"Holiday Hours — Color Belts & Go-Ma (12 & under)", type:"dojang"},{time:"7–8pm", name:"Holiday Hours — Color Belts & Go-Ma (13 & up)", type:"dojang"}], note:"School day — Day F, P.E. Class holiday party today! Dojang classes at 6 and 7. Showers after 3 — take your umbrella. Windy — hold on to your hat!", tag:"" },
   { day:"Thursday", short:"Thu", date:"December 24", icon:"cloudyRain", words:"Rain, then snow tonight", explain:"Showers before noon. It gets colder later. Snow comes tonight. Windy — hold on to your hat!", high:55, low:28, feel:"Warm in the morning, then cold. Rain today, snow tonight. Windy!", rain:"Rain before noon. Snow tonight.", rainIcon:"maybe", wear:"Long shirt, pants, and a jacket. Umbrella too.", wearIcon:"umbrella", events:[{time:"All day", name:"Christmas Eve — no school", type:"school"}], note:"Christmas Eve! No school today, and no dojang. Rain before noon — take your umbrella. Snow comes tonight!", tag:"CHRISTMAS EVE" },
-  { day:"Friday", short:"Fri", date:"December 25", icon:"snow", words:"Heavy snow, windy", explain:"Heavy snow today. Lots and lots of snow! Windy — hold on to your hat!", high:34, low:31, feel:"Cold, with heavy snow. Windy! Bundle up!", rain:"Heavy snow today.", rainIcon:"maybe", wear:"Long shirt, pants, warm coat, hat, mittens and boots.", wearIcon:"coat", events:[{time:"All day", name:"Christmas Day — no school", type:"school"}], note:"Christmas Day! No school today, and no dojang. Heavy snow today — wear your boots and bundle up!", tag:"CHRISTMAS DAY" },
-  { day:"Saturday", short:"Sat", date:"December 26", icon:"partly", words:"Partly sunny, windy", explain:"Maybe showers before 7 in the morning, then partly sunny. Snow on the ground. Windy — hold on to your hat!", high:43, low:35, feel:"Cold and partly sunny. Windy! Bundle up!", rain:"Maybe showers before 7am.", rainIcon:"maybe", wear:"Long shirt, pants, warm coat, hat, mittens and boots. Umbrella, just in case.", wearIcon:"umbrella", events:[{time:"9:30–10:10am", name:"Tiger Cubs — Steph & Dillon", type:"dojang"},{time:"10:10–11am", name:"Tigers — Steph & Dillon", type:"dojang"},{time:"11am–12pm", name:"Holiday Hours — Color Belts & Go-Ma (12 & under)", type:"dojang"},{time:"12–1pm", name:"Holiday Hours — Color Belts & Go-Ma (13 & up) — Dillon", type:"dojang"}], note:"Saturday — no school today. Tiger Cubs at 9:30, Tigers at 10:10, then Holiday Hours classes at 11 and 12. Maybe showers early, then partly sunny. Snow on the ground — wear your boots. Windy — bundle up!", tag:"" },
-  { day:"Sunday", short:"Sun", date:"December 27", icon:"cloudyRain", words:"Mostly cloudy, maybe showers", explain:"Mostly cloudy. Maybe showers after 1 in the afternoon. Snow on the ground.", high:42, low:31, feel:"Cold and mostly cloudy. Maybe showers later. Bundle up!", rain:"Maybe showers after 1pm.", rainIcon:"maybe", wear:"Long shirt, pants, warm coat, hat, mittens and boots. Umbrella, just in case.", wearIcon:"umbrella", events:[], note:"Sunday — no school today. No dojang today. Mostly cloudy and cold. Maybe showers after 1pm — take your umbrella, just in case. Wear your boots!", tag:"" },
-  { day:"Monday", short:"Mon", date:"December 28", icon:"partly", words:"Partly sunny", explain:"Partly sunny. The sun and clouds share the sky. No rain today. Snow on the ground.", high:39, low:28, feel:"Cold and partly sunny. Bundle up!", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, warm coat, hat, mittens and boots.", wearIcon:"coat", events:[{time:"All day", name:"Christmas Break — no school", type:"school"},{time:"11:30am–12pm", name:"Appointment — J", type:"appt"},{time:"12–1pm", name:"All Adult Ranks and Go-Ma", type:"dojang"},{time:"6–7pm", name:"Holiday Hours — Color Belts & Go-Ma (12 & under)", type:"dojang"},{time:"7–8pm", name:"Holiday Hours — Color Belts & Go-Ma (13 & up)", type:"dojang"}], note:"Christmas Break — no school today. Appointment — J at 11:30. Dojang classes at 12, 6 and 7. No rain today. Snow on the ground — wear your boots and bundle up!", tag:"" }
+  { day:"Friday", short:"Fri", date:"December 25", icon:"snow", words:"Heavy snow, windy", explain:"Heavy snow today. Lots and lots of snow! Windy — hold on to your hat!", high:33, low:30, feel:"Cold, with heavy snow. Windy! Bundle up!", rain:"Heavy snow today.", rainIcon:"maybe", wear:"Long shirt, pants, warm coat, hat, mittens and boots.", wearIcon:"coat", events:[{time:"All day", name:"Christmas Day — no school", type:"school"}], note:"Christmas Day! No school today, and no dojang. Heavy snow today — wear your boots and bundle up!", tag:"CHRISTMAS DAY" },
+  { day:"Saturday", short:"Sat", date:"December 26", icon:"partly", words:"Partly sunny, windy", explain:"Partly sunny. The sun and clouds share the sky. Snow on the ground. Windy — hold on to your hat!", high:41, low:33, feel:"Cold and partly sunny. Windy! Bundle up!", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, warm coat, hat, mittens and boots.", wearIcon:"coat", events:[{time:"9:30–10:10am", name:"Tiger Cubs — Steph & Dillon", type:"dojang"},{time:"10:10–11am", name:"Tigers — Steph & Dillon", type:"dojang"},{time:"11am–12pm", name:"Holiday Hours — Color Belts & Go-Ma (12 & under)", type:"dojang"},{time:"12–1pm", name:"Holiday Hours — Color Belts & Go-Ma (13 & up) — Dillon", type:"dojang"}], note:"Saturday — no school today. Tiger Cubs at 9:30, Tigers at 10:10, then Holiday Hours classes at 11 and 12. Partly sunny, no rain. Snow on the ground — wear your boots. Windy — bundle up!", tag:"" },
+  { day:"Sunday", short:"Sun", date:"December 27", icon:"cloudyRain", words:"Cloudy, maybe rain or snow", explain:"Cloudy. Maybe rain, then maybe snow. Snow on the ground.", high:41, low:31, feel:"Cold and cloudy. Maybe rain or snow. Bundle up!", rain:"Maybe rain, then maybe snow.", rainIcon:"maybe", wear:"Long shirt, pants, warm coat, hat, mittens and boots. Umbrella, just in case.", wearIcon:"umbrella", events:[], note:"Sunday — no school today. No dojang today. Cloudy and cold. Maybe rain, then maybe snow — take your umbrella, just in case. Wear your boots!", tag:"" },
+  { day:"Monday", short:"Mon", date:"December 28", icon:"partly", words:"Partly sunny", explain:"Partly sunny. The sun and clouds share the sky. No rain today. Snow on the ground.", high:37, low:27, feel:"Cold and partly sunny. Bundle up!", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, warm coat, hat, mittens and boots.", wearIcon:"coat", events:[{time:"All day", name:"Christmas Break — no school", type:"school"},{time:"11:30am–12pm", name:"Appointment — J", type:"appt"},{time:"12–1pm", name:"All Adult Ranks and Go-Ma", type:"dojang"},{time:"6–7pm", name:"Holiday Hours — Color Belts & Go-Ma (12 & under)", type:"dojang"},{time:"7–8pm", name:"Holiday Hours — Color Belts & Go-Ma (13 & up)", type:"dojang"}], note:"Christmas Break — no school today. Appointment — J at 11:30. Dojang classes at 12, 6 and 7. No rain today. Snow on the ground — wear your boots and bundle up!", tag:"" },
+  { day:"Tuesday", short:"Tue", date:"December 29", icon:"partly", words:"Partly sunny", explain:"Partly sunny. The sun and clouds share the sky. No rain today. Snow on the ground.", high:33, low:25, feel:"Cold and partly sunny. Bundle up!", rain:"No rain.", rainIcon:"no", wear:"Long shirt, pants, warm coat, hat, mittens and boots.", wearIcon:"coat", events:[{time:"All day", name:"Christmas Break — no school", type:"school"},{time:"10:30am–12pm", name:"Dillon Basketball Practice", type:"school"},{time:"6–7pm", name:"D.E.L.T.A & Lead Instructor Party", type:"dojang"}], note:"Christmas Break — no school today. Dillon has basketball practice at 10:30. D.E.L.T.A & Lead Instructor Party at 6. No rain today. Snow on the ground — wear your boots and bundle up!", tag:"" }
 ];
 
 /* One day at a time — the page always shows exactly 5 days: today
    plus the next 4 days, in order. Days already past are left out of
    the list entirely. Worked out from the viewer's own date every
    time the page loads, so yesterday drops off by itself each morning
-   with no rebuild. The DAYS data ends Mon Dec 28, the last day
+   with no rebuild. The DAYS data ends Tue Dec 29, the last day
    of this page's window. */
 var MONTHS = { January:0, February:1, March:2, April:3, May:4, June:5, July:6, August:7, September:8, October:9, November:10, December:11 };
 function todayIndex(){
@@ -700,7 +701,7 @@ var current = TODAY;
    letter does not advance • Nov 27 No School — planned
    closure, no school, and the letter does not advance •
    Nov 28 Saturday — no school, and the letter does not advance •
-   Nov 29 Sunday — no school • Nov 30 Day A (Art) • Dec 1 Day B (P.E. + Computers) • Dec 2 Day C (Library) • Dec 3 Day D (P.E.) • Dec 4 Day E (Music) • Dec 5 Saturday — no school, and the letter does not advance • Dec 6 Sunday — no school, and the letter does not advance • Dec 7 Day F (P.E.) • Dec 8 Day A (Art) • Dec 9 Day B (P.E. + Computers) • Dec 10 Day C (Library) • Dec 11 Day D (P.E.) • Dec 12 Saturday — no school, and the letter does not advance • Dec 13 Sunday — no school, and the letter does not advance • Dec 14 Day E (Music) • Dec 15 Day F (P.E.) • Dec 16 Day A (Art) • Dec 17 Day B (P.E. + Computers) • Dec 18 Day C (Library) • Dec 19 Saturday — no school, and the letter does not advance • Dec 20 Sunday — no school, and the letter does not advance • Dec 21 Day D (P.E.) • Dec 22 Day E (Music) • Dec 23 Day F (P.E.) • Dec 24 Christmas Break — planned holiday, no school, and the letter does not advance • Dec 25, 28, 29, 30, 31 Christmas Break — planned holidays, no school, and the letter does not advance. This window (Dec 24–Dec 28) has no snow days (no school closures). Thu Dec 24, Fri Dec 25 and Mon Dec 28 are Christmas Break planned holidays — no letter, the letter holds, and the next school day after the break is Day A. */
+   Nov 29 Sunday — no school • Nov 30 Day A (Art) • Dec 1 Day B (P.E. + Computers) • Dec 2 Day C (Library) • Dec 3 Day D (P.E.) • Dec 4 Day E (Music) • Dec 5 Saturday — no school, and the letter does not advance • Dec 6 Sunday — no school, and the letter does not advance • Dec 7 Day F (P.E.) • Dec 8 Day A (Art) • Dec 9 Day B (P.E. + Computers) • Dec 10 Day C (Library) • Dec 11 Day D (P.E.) • Dec 12 Saturday — no school, and the letter does not advance • Dec 13 Sunday — no school, and the letter does not advance • Dec 14 Day E (Music) • Dec 15 Day F (P.E.) • Dec 16 Day A (Art) • Dec 17 Day B (P.E. + Computers) • Dec 18 Day C (Library) • Dec 19 Saturday — no school, and the letter does not advance • Dec 20 Sunday — no school, and the letter does not advance • Dec 21 Day D (P.E.) • Dec 22 Day E (Music) • Dec 23 Day F (P.E.) • Dec 24 Christmas Break — planned holiday, no school, and the letter does not advance • Dec 25, 28, 29, 30, 31 Christmas Break — planned holidays, no school, and the letter does not advance. This window (Dec 25–Dec 29) has no snow days (no school closures). Fri Dec 25, Mon Dec 28 and Tue Dec 29 are Christmas Break planned holidays — no letter, the letter holds, and the next school day after the break is Day A. */
 var LETTER_ORDER = ["A","B","C","D","E","F"];
 var PLANNED_HOLIDAYS = { "November 25": true, "November 26": true, "November 27": true, "December 24": true, "December 25": true, "December 28": true, "December 29": true, "December 30": true, "December 31": true }; /* Nov 25 Conference Day (no school), Nov 26 Thanksgiving, Nov 27 No School (planned closure), Dec 24, 25, 28, 29, 30, 31 Christmas Break (no school) */
 var SNOW_DAYS = { }; /* none yet — add "Month D": true when one happens */
